@@ -1,1 +1,10 @@
 
+
+#Webapp
+flask
+gunicorn
+requests
+
+
+# Minecraft
+mcstatus

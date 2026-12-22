@@ -1,0 +1,10 @@
+
+
+# Minecraft
+25565 # Main
+25555 # Legacy
+26666 # Aeronautics
+
+# Factorio
+34197
+
