@@ -1,39 +1,57 @@
-import mcserver
+import os, sys
+import mcstatus
 
-
-
-
-
-
-
-def ping_mc_server():
+from mcstatus import JavaServer
 
 
 
 class MCServer():
     def __init__(self, port=25565, address=None):
         if address is None:
-            address = os.environ("SERVER_ADDRESS", "127.0.0.1")
-            server =
+            address = os.environ.get("SERVER_ADDRESS", "127.0.0.1")
 
-        self.status = None
-        self.ping = None
-        self.query = None
 
+        self.data={}
         self.server = JavaServer.lookup(f"{address}:{port}")
 
 
     def ping(self):
-        self.status = server.status()
-        self.data["num_players"] = self.players.online
-        self.data["max_players"] = self.players.max
-        self.data["version"] = self.status.version.name
-        self.data["ms"] = server.ping()
-        self.query = server.query()
-        self.data["motd"] = self.query.motd.to_plain()
-        self.data["motd_html"] = self.query.motd.to_html()
-        self.data["loader"] = self.query.software.brand
-        self.data["loader_version"] = self.query.software.version
+        print(" * Pinging...")
+        try:
+            self.data["ms"] = self.server.ping()
+            print(f" * Ping: {self.data.get('ms', 999.):3.0f}ms")
+        except TimeoutError:
+            print(" * Server offline")
+
+        print(" * Fetching status...")
+        try:
+            status = self.server.status()
+            self.data["num_players"] = status.players.online
+            self.data["max_players"] = status.players.max
+            self.data["version"] = status.version.name
+            print(f" * Status: {self.data.get('num_players', '?')}/{self.data.get('num_players', '?')} online ({self.data.get('version')})")
+        except TimeoutError:
+            print(" * Status timed out")
+
+        print(" * Querying server...")
+        try:
+            query = self.server.query()
+            self.data["motd"] = query.motd.to_plain()
+            self.data["motd_html"] = query.motd.to_html()
+            self.data["loader"] = query.software.brand
+            self.data["loader_version"] = query.software.version
+            print(f" * Server: {self.data.get('motd', 'Unknown')} ({self.data.get('loader', 'unk')}-v{self.data.get('loader_version', '?')})")
+        except TimeoutError:
+           print(" * Query failed")
+
+        return self
+
+
+if __name__ == "__main__":
+    server = MCServer(port=25555, address="192.168.1.35")
+    print(server)
+    print(server.ping())
+
 
 
 
