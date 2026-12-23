@@ -45,15 +45,28 @@ print(f" * Servers ready")
 
 @app.get("/")
 def main_dashboard():
+    use(0.1)
     #return [repr(s) for s in servers]
     return render_template("dashboard.html", canonical="/", servers=servers)
 
-
+@app.route("/dashboard/refresh/<address>/<port>")
+@app.route("/dashboard/refresh/<port>")
+def refresh(port="all", address="default"):
+    use(0.1)
+    print(" * Refreshing...")
+    global servers
+    if address == "default":
+        address = os.environ.get("SERVER_ADDRESS", "127.0.0.1")
+    if port == "all":
+        [s.ping(query=False).port for s in servers.values()]
+    else:
+        servers[port].ping()
+    return redirect("/")
 
 
 
 def main():
-    app.run(port=8080, host="0.0.0.0", debug="--debug" in sys.argv) # Not used if run from bash
+    app.run(port=8001, host="0.0.0.0", debug="--debug" in sys.argv) # Not used if run from bash
 
 
 

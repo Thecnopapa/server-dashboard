@@ -3,6 +3,7 @@
 
 async function pingAll() {
     console.log("Pinging all servers")
+    fetch("/dashboard/refresh/all")
 }
 
 async function pingServer(address, port) {
