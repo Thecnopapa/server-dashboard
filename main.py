@@ -18,9 +18,18 @@ app.secret_key = bytes(os.environ["FLASK_KEY"], 'utf-8')
 
 
 
+@app.get("/")
+def main_dashboard():
+    servers = build_servers()
+    #return [repr(s) for s in servers]
+    return render_template("dashboard.html")
+
+
+
+
 
 def main():
-    app.run(port=8080, host="0.0.0.0", debug="debug" in sys.argv) # Not used if run from bash
+    app.run(port=8080, host="0.0.0.0", debug="--debug" in sys.argv) # Not used if run from bash
 
 
 

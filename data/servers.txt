@@ -1,10 +1,10 @@
 
 
 # Minecraft
-25565 # Main
-25555 # Legacy
-26666 # Aeronautics
+25565 minecraft # Main
+25555 minecraft # Legacy
+26666 minecraft # Aeronautics
 
 # Factorio
-34197
+34197 factorio # "Vanilla"
 

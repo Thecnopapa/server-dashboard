@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+
+{% block header %}
+
+    <div id="dashboard-header">
+        <h1>Thecnopapa's Dashboard</h1>
+    </div>
+
+{% endblock %}
+
+{% block imports %}
+    <script defer type="text/javascript" src="/scripts/dashboard.js"></script>
+    <link href='/style/dashboard.css' rel='stylesheet'>
+{% endblock %}
+
+
+{% block body %}
+
+    <div id="dashboard-main">
+        <div class="server-grid">
+            <div>Server 1</div>
+            <div>Server 2</div>
+        </div>
+    </div>
+
+{% endblock %}

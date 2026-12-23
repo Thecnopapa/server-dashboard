@@ -1,0 +1,21 @@
+import os, sys, json
+
+from .minecraft import MCServer
+
+
+
+def parse_ports(file="data/servers.txt"):
+    ports = [s.split("#")[0].strip() if "#" in s else s.strip() for s in open(file).read().split("\n")]
+    ports = [{"port":int(s.split()[0]), "type":s.split()[1]} for s in ports if s != ""]
+    return ports
+
+def build_servers(ports=None):
+    if ports is None:
+        ports = parse_ports()
+    servers=[]
+    for port in ports:
+        if port["type"] == "minecraft":
+            server = MCServer(port=port["port"])
+            servers.append(server)
+
+    return servers
