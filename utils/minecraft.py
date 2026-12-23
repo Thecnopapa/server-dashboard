@@ -10,10 +10,13 @@ class MCServer():
         if address is None:
             address = os.environ.get("SERVER_ADDRESS", "127.0.0.1")
 
-
+        self.address = address
+        self.port = port
         self.data={}
-        self.server = JavaServer.lookup(f"{address}:{port}")
+        self.server = JavaServer.lookup(f"{self.address}:{self.port}")
 
+    def __repr__(self):
+        return f"<{self.__class__.__name__}:{self.address}:{self.port}>"
 
     def ping(self):
         print(" * Pinging...")
