@@ -5,6 +5,7 @@
 
     <div id="dashboard-header">
         <h1>Thecnopapa's Dashboard</h1>
+        <button onclick="pingAll()">Refresh All</button>
     </div>
 
 {% endblock %}
@@ -19,8 +20,19 @@
 
     <div id="dashboard-main">
         <div class="server-grid">
-            <div>Server 1</div>
-            <div>Server 2</div>
+            {% for server in servers.values() %}
+                <div class="server-card {{server.type}}">
+                    <span><h4 class="server-name">{{server.data["motd"]}}</h4>
+                        {% if server.online %}
+                            <h3 class="server-online">ONLINE</h3>
+                        {% else %}
+                            <h3 class="server-offline">OFFLINE</h3>
+                        {% endif %}
+                    <h5 class="server-address">{{server.address}}:{{server.port}}</h5>
+                    <button onclick="pingServer('{{server.address}}', '{{server.port}}')">Refresh</button>
+
+                </div>
+            {% endfor %}
         </div>
     </div>
 

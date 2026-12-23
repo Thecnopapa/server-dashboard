@@ -6,25 +6,28 @@ from mcstatus import JavaServer
 
 
 class MCServer():
+    type = "minecraft"
     def __init__(self, port=25565, address=None):
         if address is None:
             address = os.environ.get("SERVER_ADDRESS", "127.0.0.1")
-
+        self.online = False
         self.address = address
         self.port = port
         self.data={}
         self.server = JavaServer.lookup(f"{self.address}:{self.port}")
 
     def __repr__(self):
-        return f"<{self.__class__.__name__}:{self.address}:{self.port}>"
+        return f"<{self.__class__.__name__}:{self.address}:{self.port} {'ONLINE' if self.online else 'OFFLINE'}>"
 
-    def ping(self):
+    def ping(self, query=True):
         print(" * Pinging...")
         try:
             self.data["ms"] = self.server.ping()
             print(f" * Ping: {self.data.get('ms', 999.):3.0f}ms")
-        except TimeoutError:
+            self.online = True
+        except TimeoutError, ConnectionRefusedError:
             print(" * Server offline")
+            self.online = False
 
         print(" * Fetching status...")
         try:
@@ -33,19 +36,19 @@ class MCServer():
             self.data["max_players"] = status.players.max
             self.data["version"] = status.version.name
             print(f" * Status: {self.data.get('num_players', '?')}/{self.data.get('num_players', '?')} online ({self.data.get('version')})")
-        except TimeoutError:
+        except TimeoutError, ConnectionRefusedError:
             print(" * Status timed out")
-
-        print(" * Querying server...")
-        try:
-            query = self.server.query()
-            self.data["motd"] = query.motd.to_plain()
-            self.data["motd_html"] = query.motd.to_html()
-            self.data["loader"] = query.software.brand
-            self.data["loader_version"] = query.software.version
-            print(f" * Server: {self.data.get('motd', 'Unknown')} ({self.data.get('loader', 'unk')}-v{self.data.get('loader_version', '?')})")
-        except TimeoutError:
-           print(" * Query failed")
+        if query:
+            print(" * Querying server...")
+            try:
+                q = self.server.query()
+                self.data["motd"] = q.motd.to_plain()
+                self.data["motd_html"] = q.motd.to_html()
+                self.data["loader"] = q.software.brand
+                self.data["loader_version"] = q.software.version
+                print(f" * Server: {self.data.get('motd', 'Unknown')} ({self.data.get('loader', 'unk')}-v{self.data.get('loader_version', '?')})")
+            except TimeoutError, ConnectionRefusedError:
+               print(" * Query failed")
 
         return self
 

@@ -1,0 +1,27 @@
+
+
+
+
+
+#dashboard-main{
+    height: 100%;
+
+}
+
+.server-grid {
+    display: grid;
+    grid-template-columns: auto auto auto;
+}
+
+.server-card {
+    background: lightblue;
+    margin: 5%;
+    padding: 1%;
+}
+
+.server-online {
+    color: green;
+}
+.server-offline {
+    color: red;
+}

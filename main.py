@@ -40,11 +40,13 @@ def get_script(file):
     return redirect("/static/scripts/"+secure_filename(file))
 
 
+servers = {s.ping(query=False).port:s for s in build_servers()}
+print(f" * Servers ready")
+
 @app.get("/")
 def main_dashboard():
-    servers = build_servers()
     #return [repr(s) for s in servers]
-    return render_template("dashboard.html", canonical="/")
+    return render_template("dashboard.html", canonical="/", servers=servers)
 
 
 

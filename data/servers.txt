@@ -4,6 +4,7 @@
 25565 minecraft # Main
 25555 minecraft # Legacy
 26666 minecraft # Aeronautics
+22222 minecraft # Portolan
 
 # Factorio
 34197 factorio # "Vanilla"
