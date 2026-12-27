@@ -17,11 +17,59 @@
     background: lightblue;
     margin: 5%;
     padding: 1%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.server-card.online > span > .offline {
+    visibility: hidden;
+}
+.server-card.offline > span > .online {
+    visibility: hidden;
+}
+
+.server-type {
+    font-weight: bold;
+}
+.span-online, .span-ping{
+    display: flex;
+    flex-direction: row;
 }
 
 .server-online {
     color: green;
+    margin-right: 1em;
 }
 .server-offline {
     color: red;
+}
+
+button {
+    cursor: pointer;
+}
+.pinging {
+    color: yellow;
+    background-color: black;
+    cursor: wait;
+}
+.pinged {
+    color: green;
+    font-weight: bold;
+}
+.ping-failed {
+    color: red;
+}
+
+.ping-text{
+    margin-right: 1em;
+}
+
+.server-address{
+    cursor: copy;
+}
+.server-address:hover{
+    color: blue;
+    text-decoration: underline blue 1px;
 }

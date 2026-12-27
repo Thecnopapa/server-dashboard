@@ -10,10 +10,12 @@ class MCServer():
     def __init__(self, port=25565, address=None):
         if address is None:
             address = os.environ.get("SERVER_ADDRESS", "127.0.0.1")
+        self.data={}
         self.online = False
+        self.data["status"] = "offline"
         self.address = address
         self.port = port
-        self.data={}
+
         self.server = JavaServer.lookup(f"{self.address}:{self.port}")
 
     def __repr__(self):
@@ -22,12 +24,14 @@ class MCServer():
     def ping(self, query=True):
         print(" * Pinging...")
         try:
-            self.data["ms"] = self.server.ping()
-            print(f" * Ping: {self.data.get('ms', 999.):3.0f}ms")
+            self.data["ms"] = f"{self.server.ping():3.0f}"
+            print(f" * Ping: {self.data.get('ms', "--   ")}ms")
             self.online = True
+            self.data["status"] = "online"
         except TimeoutError, ConnectionRefusedError:
             print(" * Server offline")
             self.online = False
+            self.data["status"] = "offline"
 
         print(" * Fetching status...")
         try:

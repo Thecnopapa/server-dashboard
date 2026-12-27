@@ -49,8 +49,8 @@ def main_dashboard():
     #return [repr(s) for s in servers]
     return render_template("dashboard.html", canonical="/", servers=servers)
 
-@app.route("/dashboard/refresh/<address>/<port>")
-@app.route("/dashboard/refresh/<port>")
+@app.post("/dashboard/refresh/<address>/<port>")
+@app.post("/dashboard/refresh/<port>")
 def refresh(port="all", address="default"):
     use(0.1)
     print(" * Refreshing...")
@@ -59,9 +59,12 @@ def refresh(port="all", address="default"):
         address = os.environ.get("SERVER_ADDRESS", "127.0.0.1")
     if port == "all":
         [s.ping(query=False).port for s in servers.values()]
+        return json.dumps({port:s.data for port, s in servers.items()})
     else:
+        port = int(port)
         servers[port].ping()
-    return redirect("/")
+        return json.dumps(servers[port].data)
+
 
 
 
