@@ -1,5 +1,5 @@
 import sys, os, json
-
+from datetime import datetime
 
 from utils import *
 
@@ -47,7 +47,7 @@ print(f" * Servers ready")
 def main_dashboard():
     use(0.1)
     #return [repr(s) for s in servers]
-    return render_template("dashboard.html", canonical="/", servers=servers)
+    return render_template("dashboard.html", canonical="/", servers=servers, timestamp=datetime.now())
 
 @app.post("/dashboard/refresh/<address>/<port>")
 @app.post("/dashboard/refresh/<port>")

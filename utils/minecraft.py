@@ -1,18 +1,19 @@
-import os, sys
+import os, sys, math
+from datetime import datetime, timezone
 import mcstatus
-
 from mcstatus import JavaServer
 
 
 
 class MCServer():
     type = "minecraft"
-    def __init__(self, port=25565, address=None):
+    def __init__(self, port=25565, address=None, name=None):
         if address is None:
             address = os.environ.get("SERVER_ADDRESS", "127.0.0.1")
         self.data={}
         self.online = False
         self.data["status"] = "offline"
+        self.data["motd"] = name
         self.address = address
         self.port = port
 
@@ -23,6 +24,7 @@ class MCServer():
 
     def ping(self, query=True):
         print(" * Pinging...")
+        self.data["timestamp"] = math.floor(datetime.utcnow().timestamp())
         try:
             self.data["ms"] = f"{self.server.ping():3.0f}"
             print(f" * Ping: {self.data.get('ms', "--   ")}ms")
@@ -33,6 +35,8 @@ class MCServer():
             self.online = False
             self.data["status"] = "offline"
 
+
+
         print(" * Fetching status...")
         try:
             status = self.server.status()
@@ -40,8 +44,8 @@ class MCServer():
             self.data["max_players"] = status.players.max
             self.data["version"] = status.version.name
             print(f" * Status: {self.data.get('num_players', '?')}/{self.data.get('num_players', '?')} online ({self.data.get('version')})")
-        except TimeoutError, ConnectionRefusedError:
-            print(" * Status timed out")
+        except (TimeoutError, ConnectionRefusedError) as e:
+            print(" * Status failed:", e)
         if query:
             print(" * Querying server...")
             try:
@@ -51,8 +55,8 @@ class MCServer():
                 self.data["loader"] = q.software.brand
                 self.data["loader_version"] = q.software.version
                 print(f" * Server: {self.data.get('motd', 'Unknown')} ({self.data.get('loader', 'unk')}-v{self.data.get('loader_version', '?')})")
-            except TimeoutError, ConnectionRefusedError:
-               print(" * Query failed")
+            except (TimeoutError, ConnectionRefusedError) as e:
+               print(" * Query failed:", e)
 
         return self
 

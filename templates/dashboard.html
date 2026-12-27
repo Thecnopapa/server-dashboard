@@ -22,22 +22,34 @@
         <div class="server-grid">
             {% for server in servers.values() %}
                 <div class="server-card {{server.type}} {{server.data['status']}}">
-                    <p class=server-type>{{server.type}}</p>
-                    <span class="span-online">
-                        <h4 class="server-name">{{server.data["motd"]}}</h4>
-                        {% if server.online %}
-                            <h3 class="server-online">ONLINE</h3>
+                    <h3 class="server-name">{{server.data["motd"]}}</h3>
+                    <span class="hspan span-details">
+                        <p class=server-type>{{server.type}}</p>
+                        <span class="hspan span-version online">
+                            <p>(</p>
+                            <p class="server-version">{{server.data["version"]}}</p>
+                            <p>)</p>
+                        </span>
+                    </span>
+                    <span class="hspan span-online">
+                            {% if server.online %}
+                            <h3 class="server-status">ONLINE</h3>
                         {% else %}
-                            <h3 class="server-offline">OFFLINE</h3>
+                            <h3 class="server-status">OFFLINE</h3>
                         {% endif %}
                             <h4 class="player-count online">{{server.data["num_players"]}}</h4>
                             <h4 class="online">/</h4>
                             <h4 class="player-max online">{{server.data["max_players"]}}</h4>
                     </span>
-                    <span class="span-ping">
+                    <span class="hspan span-ping">
                         <h4 class="ping-text online">PING:</h4>
                         <h4 class="ping online">{{server.data["ms"]}}</h4>
                         <h4 class="ping-ms online">ms</h4>
+                    </span>
+                    <span class="hspan span-refresh">
+                        <h5 class="last-refresh-text">Last refresh:</h5>
+                        <h5 class="last-refresh" timestamp="{{server.data['timestamp']}}" onload="calculateDelta(this)"></h5>
+                        <h5 class="last-refresh-text2 hidden">ago</h5>
                     </span>
                     <h4 class="server-address" onclick="copyAddress(this)">{{server.address}}:{{server.port}}</h4>
                     <button onclick="pingServer('{{server.address}}', '{{server.port}}', this)">Refresh</button>

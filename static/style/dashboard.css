@@ -1,7 +1,9 @@
 
 
 
-
+.hidden {
+    display: none;
+}
 
 #dashboard-main{
     height: 100%;
@@ -33,16 +35,25 @@
 .server-type {
     font-weight: bold;
 }
-.span-online, .span-ping{
+
+
+.hspan{
     display: flex;
     flex-direction: row;
 }
 
-.server-online {
+.server-card.online > .span-details > .span-version{
+    margin-left: 1em;
+}
+
+.server-status{
+    text-transform: uppercase;
+}
+.server-card.online > .span-online > .server-status {
     color: green;
     margin-right: 1em;
 }
-.server-offline {
+.server-card.offline > .span-online > .server-status {
     color: red;
 }
 
@@ -72,4 +83,10 @@ button {
 .server-address:hover{
     color: blue;
     text-decoration: underline blue 1px;
+}
+.last-refresh-text {
+    margin-right: 1em;
+}
+.last-refresh-text2 {
+    margin-left: 1em;
 }
