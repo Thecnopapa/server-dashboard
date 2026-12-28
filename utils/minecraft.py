@@ -30,8 +30,8 @@ class MCServer():
             print(f" * Ping: {self.data.get('ms', "--   ")}ms")
             self.online = True
             self.data["status"] = "online"
-        except TimeoutError, ConnectionRefusedError:
-            print(" * Server offline")
+        except (TimeoutError, ConnectionRefusedError, OSError) as e:
+            print(" * Server offline:", e)
             self.online = False
             self.data["status"] = "offline"
 

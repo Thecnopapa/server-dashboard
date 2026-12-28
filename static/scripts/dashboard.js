@@ -82,7 +82,7 @@ function calculateDelta (element) {
     let date = new Date()
     let now = Math.floor(date.getTime()/1000) + date.getTimezoneOffset() * 60;
     let seconds = now - timestamp;
-    console.log({now, timestamp});
+    // console.log({now, timestamp});
     let text2 = element.nextElementSibling;
     if (seconds === 0){
         element.innerText = "Just now";
@@ -90,8 +90,8 @@ function calculateDelta (element) {
 
     } else {
         let timedelta = Temporal.Duration.from({seconds:seconds});
-        console.log(timedelta);
-        console.log(timedelta.toLocaleString());
+        // console.log(timedelta);
+        // console.log(timedelta.toLocaleString());
         element.innerText = timedelta.toLocaleString();
         text2.classList.remove("hidden")
     }
