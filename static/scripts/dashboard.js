@@ -36,6 +36,9 @@ async function pingServer(address, port, button) {
             // })
             console.log({data});
             console.log(data.status);
+            let timestamp = Number(data.timestamp);
+            card.querySelector(".last-refresh").setAttribute("timestamp", timestamp);
+            calculateDelta(card.querySelector(".last-refresh"));
 
             if (data.status === "online") {
                 console.log("Server is online")
@@ -48,10 +51,7 @@ async function pingServer(address, port, button) {
                 if (data.motd){card.querySelector(".server-name").innerText = data.motd}
 
 
-                let timestamp = Number(data.timestamp);
-                card.querySelector(".last-refresh").setAttribute("timestamp", timestamp)
-                calculateDelta(card.querySelector(".last-refresh"))
-
+               
             } else {
                 console.log("Server is offline")
                 card.classList.remove("online")
@@ -89,7 +89,13 @@ function calculateDelta (element) {
         text2.classList.add("hidden");
 
     } else {
-        let timedelta = Temporal.Duration.from({seconds:seconds});
+        let days = Math.floor(seconds / 86400);
+        seconds = seconds - (86400*days);
+        let hours = Math.floor(seconds / 3600);
+        seconds = seconds - (3600*hours);
+        let minutes = Math.floor(seconds / 60);
+        seconds = seconds - (60*minutes);
+        let timedelta = Temporal.Duration.from({days:days, hours:hours, minutes:minutes, seconds:seconds});
         // console.log(timedelta);
         // console.log(timedelta.toLocaleString());
         element.innerText = timedelta.toLocaleString();
