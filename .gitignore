@@ -3,6 +3,7 @@
 
 
 .secure/*
+!.secure/*.template.*
 
 
 
