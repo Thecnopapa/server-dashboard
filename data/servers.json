@@ -6,7 +6,8 @@
         "name": "Main",
         "type": "minecraft",
         "map": "8100",
-        "modpack": "url"
+        "web": "https://modrinth.com/server/thecnopapa",
+        "modpack": "https://cdn.modrinth.com/data/ix2Scu7f/versions/bI6hbxJY/Modpack%20%2826.3%29%206.1.1.mrpack?mr_download_reason=dependency"
     },
 
     "25555": {
@@ -19,8 +20,8 @@
     "27777": {
         "name": "Aeronautics",
         "type": "minecraft",
-        "map": "8001",
-        "modpack": "url"
+        "map": "8007",
+        "modpack": "https://cdn.modrinth.com/data/IaqEqNEx/versions/WyVDCDG4/Thecnopapa%27s%20Aeronautics%205.0.0.mrpack?mr_download_reason=standalone&mr_game_version=1.21.1&mr_loader=neoforge"
     },
 
     "28888": {

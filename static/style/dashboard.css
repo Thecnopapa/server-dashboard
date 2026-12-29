@@ -32,6 +32,13 @@
     visibility: hidden;
 }
 
+.server-card.online > span > .offline-hard {
+    display: none;
+}
+.server-card.offline > span > .online-hard {
+    display: none;
+}
+
 .server-type {
     font-weight: bold;
 }
@@ -56,6 +63,19 @@
 .server-card.offline > .span-online > .server-status {
     color: red;
 }
+
+
+.player-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap:wrap;
+    width: 100%;
+    justify-content: space-evenly;
+}
+
+.player-name{
+}
+
 
 button {
     cursor: pointer;
@@ -90,3 +110,10 @@ button {
 .last-refresh-text2 {
     margin-left: 1em;
 }
+.span-links {
+    margin-bottom: 1em;
+    justify-content: space-evenly;
+    width: 100%;
+}
+
+

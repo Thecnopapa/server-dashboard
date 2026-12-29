@@ -40,9 +40,15 @@ def get_script(file):
     return redirect("/static/scripts/"+secure_filename(file))
 
 
-servers = build_servers()
-[s.ping(query=False) for s in servers.values()]
-print(f" * Servers ready")
+servers = None
+def reload_servers():
+    global servers
+    servers = build_servers()
+    [s.ping(query=False) for s in servers.values()]
+    print(f" * Servers Reloaded")
+
+reload_servers()
+
 
 @app.get("/")
 def main_dashboard():
@@ -59,8 +65,11 @@ def refresh(port="all", address="default"):
     if address == "default":
         address = os.environ.get("SERVER_ADDRESS", "127.0.0.1")
     if port == "all":
-        [s.ping(query=False).port for s in servers.values()]
+        [s.ping() for s in servers.values()]
         return json.dumps({port:s.data for port, s in servers.items()})
+    elif port == "reload":
+        reload_servers()
+        return "Servers Reloaded", 200
     else:
         port = int(port)
         servers[port].ping()

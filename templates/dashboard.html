@@ -41,6 +41,11 @@
                             <h4 class="online">/</h4>
                             <h4 class="player-max online">{{server.data["max_players"]}}</h4>
                     </span>
+                    <div class="player-list">
+                        {% for player in server.data.get("player_list", []) %}
+                            <div class="player-name">{{player}}</div>
+                        {% endfor %}
+                    </div>
                     <span class="hspan span-ping">
                         <h4 class="ping-text online">PING:</h4>
                         <h4 class="ping online">{{server.data["ms"]}}</h4>
@@ -53,8 +58,14 @@
                     </span>
                     <h4 class="server-address" onclick="copyAddress(this)">{{server.address}}:{{server.port}}</h4>
                     <span class="hspan span-links">
-                        {% if server.data.get("map", None) is not None %}
-                            <a class="map-address" href="{{server.data['address']}}:{{server.data['map']}}">MAP</a>
+                        {% if server.data.get("map", None) != None %}
+                            <a class="map-address online-hard" target="_blank" href="http://{{server.data['address']}}:{{server.data['map']}}">MAP</a>
+                        {% endif %}
+                        {% if server.data.get("web", None) != None %}
+                            <a class="web-address online-hard" target="_blank" href="{{server.data['web']}}">WEBSITE</a>
+                        {% endif %}
+                        {% if server.data.get("modpack", None) != None %}
+                            <a class="modpack-address online-hard" target="_blank" href="{{server.data['modpack']}}">MODPACK</a>
                         {% endif %}
                     </span>
                     <button onclick="pingServer('{{server.address}}', '{{server.port}}', this)">Refresh</button>

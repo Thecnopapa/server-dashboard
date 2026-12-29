@@ -57,6 +57,7 @@ class MCServer():
                 self.data["motd_html"] = q.motd.to_html()
                 self.data["loader"] = q.software.brand
                 self.data["loader_version"] = q.software.version
+                self.data["player_list"] = q.players.list
                 print(f" * Server: {self.data.get('motd', 'Unknown')} ({self.data.get('loader', 'unk')}-v{self.data.get('loader_version', '?')})")
             except (TimeoutError, ConnectionRefusedError) as e:
                print(" * Query failed:", e)
