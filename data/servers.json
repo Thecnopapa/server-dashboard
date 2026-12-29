@@ -1,0 +1,38 @@
+
+
+
+{
+    "25565": {
+        "name": "Main",
+        "type": "minecraft",
+        "map": "8100",
+        "modpack": "url"
+    },
+
+    "25555": {
+        "name": "Legacy",
+        "type": "minecraft",
+        "map": "8006",
+        "modpack": null
+    },
+
+    "27777": {
+        "name": "Aeronautics",
+        "type": "minecraft",
+        "map": "8001",
+        "modpack": "url"
+    },
+
+    "28888": {
+        "name": "Portolan",
+        "type": "minecraft",
+        "map": null,
+        "modpack": null
+    },
+
+    "34197": {
+        "name": "Space Age",
+        "type": "factorio"
+    }
+}
+

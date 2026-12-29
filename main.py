@@ -40,7 +40,8 @@ def get_script(file):
     return redirect("/static/scripts/"+secure_filename(file))
 
 
-servers = {s.ping(query=False).port:s for s in build_servers()}
+servers = build_servers()
+[s.ping(query=False) for s in servers.values()]
 print(f" * Servers ready")
 
 @app.get("/")
