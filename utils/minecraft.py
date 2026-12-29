@@ -26,7 +26,7 @@ class MCServer():
         return f"<{self.__class__.__name__}:{self.data['address']}:{self.port} {'ONLINE' if self.online else 'OFFLINE'}>"
 
     def ping(self, query=True):
-        print(" * Pinging...")
+        print(f" * Pinging: {self}")
         self.data["timestamp"] = math.floor(datetime.utcnow().timestamp())
         try:
             self.data["ms"] = f"{self.server.ping():3.0f}"
@@ -49,6 +49,7 @@ class MCServer():
             print(f" * Status: {self.data.get('num_players', '?')}/{self.data.get('num_players', '?')} online ({self.data.get('version')})")
         except (TimeoutError, ConnectionRefusedError) as e:
             print(" * Status failed:", e)
+
         if query:
             print(" * Querying server...")
             try:

@@ -1,6 +1,7 @@
 import os, sys, json
 
 from .minecraft import MCServer
+from .factorio import FactorioServer
 
 
 
@@ -18,6 +19,9 @@ def build_servers(ports=None):
     for port, data in ports.items():
         if data.get("type", None) == "minecraft":
             server = MCServer(port=port, data=data)
+            servers[port] = server
+        elif data.get("type", None) == "factorio":
+            server = FactorioServer(port=port, data=data)
             servers[port] = server
 
     return servers

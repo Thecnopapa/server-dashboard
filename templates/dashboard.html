@@ -48,7 +48,7 @@
                     </div>
                     <span class="hspan span-ping">
                         <h4 class="ping-text online">PING:</h4>
-                        <h4 class="ping online">{{server.data["ms"]}}</h4>
+                        <h4 class="ping online">{{server.data.get("ms", "--")}}</h4>
                         <h4 class="ping-ms online">ms</h4>
                     </span>
                     <span class="hspan span-refresh">
