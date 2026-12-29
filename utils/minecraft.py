@@ -7,20 +7,23 @@ from mcstatus import JavaServer
 
 class MCServer():
     type = "minecraft"
-    def __init__(self, port=25565, address=None, name=None):
-        if address is None:
-            address = os.environ.get("SERVER_ADDRESS", "127.0.0.1")
-        self.data={}
+    def __init__(self, port=25565, data=None):
+        if data is None:
+            data = {}
+        self.data = data
+        if self.data.get("address", None) is None:
+            self.data["address"] = os.environ.get("SERVER_ADDRESS", "127.0.0.1")
         self.online = False
         self.data["status"] = "offline"
-        self.data["motd"] = name
-        self.address = address
+        if self.data.get("name", None) is None:
+            self.data["name"] = "Minecraft Server"
+        self.data["motd"] = self.data["name"]
         self.port = port
 
-        self.server = JavaServer.lookup(f"{self.address}:{self.port}")
+        self.server = JavaServer.lookup(f"{self.data['address']}:{self.port}")
 
     def __repr__(self):
-        return f"<{self.__class__.__name__}:{self.address}:{self.port} {'ONLINE' if self.online else 'OFFLINE'}>"
+        return f"<{self.__class__.__name__}:{self.data['address']}:{self.port} {'ONLINE' if self.online else 'OFFLINE'}>"
 
     def ping(self, query=True):
         print(" * Pinging...")
@@ -62,7 +65,7 @@ class MCServer():
 
 
 if __name__ == "__main__":
-    server = MCServer(port=25555, address="192.168.1.35")
+    server = MCServer(port=25555, data={"address": "192.168.1.35"})
     print(server)
     print(server.ping())
 

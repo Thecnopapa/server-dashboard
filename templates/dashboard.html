@@ -51,8 +51,8 @@
                         <h5 class="last-refresh" timestamp="{{server.data['timestamp']}}" onload="calculateDelta(this)"></h5>
                         <h5 class="last-refresh-text2 hidden">ago</h5>
                     </span>
-                    <h4 class="server-address" onclick="copyAddress(this)">{{server.address}}:{{server.port}}</h4>
-                    <button onclick="pingServer('{{server.address}}', '{{server.port}}', this)">Refresh</button>
+                    <h4 class="server-address" onclick="copyAddress(this)">{{server.data['address']}}:{{server.port}}</h4>
+                    <button onclick="pingServer('{{server.data['address']}}', '{{server.port}}', this)">Refresh</button>
 
                 </div>
             {% endfor %}
